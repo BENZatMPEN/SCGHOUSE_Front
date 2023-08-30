@@ -1,19 +1,19 @@
 import * as React from 'react';
+import {useEffect} from 'react';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
 import TextField from '@mui/material/TextField';
-import {useEffect} from "react";
 import Link from '@mui/material/Link';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import Typography from '@mui/material/Typography';
 import Container from '@mui/material/Container';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+import {createTheme, ThemeProvider} from '@mui/material/styles';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
-import { fetchToken } from './api/api';
+import {useNavigate} from 'react-router-dom';
+import {fetchToken} from './api/api';
 
 function Copyright(props: any) {
     return (
@@ -36,19 +36,19 @@ export default function SignIn() {
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
-        axios.post('http://localhost:1880/api/login', {
+        axios.post(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/login`, {
             username: data.get('username'),
             password: data.get('password')
         })
             .then(function (response) {
-                alert('Login success!!!');
+                // alert('Login success!!!');
                 // console.log(response);
                 localStorage.setItem('access_token', response.data.message.access_token);
                 localStorage.setItem('refresh_token', response.data.message.refresh_token);
                 navigate('/dashboard');
             })
             .catch(function (error) {
-                alert('Login Fail!!!')
+                // alert('Login Fail!!!')
                 console.log(error);
             });
     };
@@ -121,9 +121,9 @@ export default function SignIn() {
                                 {/*</Link>*/}
                             </Grid>
                             <Grid item>
-                                <Link href="/register" variant="body2">
-                                    {"Don't have an account? Sign Up"}
-                                </Link>
+                                {/*<Link href="/register" variant="body2">*/}
+                                {/*    {"Don't have an account? Sign Up"}*/}
+                                {/*</Link>*/}
                             </Grid>
                         </Grid>
                     </Box>

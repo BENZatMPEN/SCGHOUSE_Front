@@ -4,8 +4,8 @@ export const fetchToken = async (): Promise<boolean> => {
     try {
         const accessToken = localStorage.getItem('access_token');
         const refreshToken = localStorage.getItem('refresh_token');
-        
-        const response = await axios.post('http://localhost:1880/api/auth', {}, {
+
+        const response = await axios.post(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/auth`, {}, {
             headers: {
                 Authorization: `Bearer ${accessToken}`,
             },

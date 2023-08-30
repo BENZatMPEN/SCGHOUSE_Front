@@ -1,14 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { Button, Input, Space, Table, DatePicker } from 'antd';
-import type { ColumnsType, ColumnType } from 'antd/es/table';
-import { fetchToken } from './api/api';
+import {useNavigate} from "react-router-dom";
+import type {InputRef} from 'antd';
+import {Button, DatePicker, Input, Space, Table} from 'antd';
+import type {ColumnsType, ColumnType} from 'antd/es/table';
+import {fetchToken} from './api/api';
 import dayjs from 'dayjs';
-import { SearchOutlined } from '@ant-design/icons';
-import type { InputRef } from 'antd';
+import {SearchOutlined} from '@ant-design/icons';
 import Highlighter from 'react-highlight-words';
-import { FilterConfirmProps } from 'antd/es/table/interface';
+import {FilterConfirmProps} from 'antd/es/table/interface';
+
 interface DataType {
     key: React.Key;
     record_date_time: string;
@@ -294,7 +295,7 @@ const PartReport: React.FC = () => {
             },
         };
 
-        return axios.get('http://localhost:1880/api/report/part', config)
+        return axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/report/part`, config)
             .then(response => {
                 // console.log(response)
                 setData(response.data.data);

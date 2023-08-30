@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { Table, Tag, Select, Form } from "antd";
-import type { ColumnsType } from 'antd/es/table';
-import { EditOutlined } from '@ant-design/icons';
-import { Modal, Input } from 'antd';
-import { fetchToken } from './api/api';
+import {useNavigate} from "react-router-dom";
+import {Table, Tag} from "antd";
+import type {ColumnsType} from 'antd/es/table';
+import {EditOutlined} from '@ant-design/icons';
+import {fetchToken} from './api/api';
 import ModalForm from './component/ModalFrom';
+
 interface DataType {
     key: number;
     day: String;
@@ -215,7 +215,7 @@ const WorkSchedule: React.FC = () => {
             },
         };
 
-        return axios.get('http://localhost:1880/api/schedules', config)
+        return axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedules`, config)
             .then(response => {
                 setData(response.data.data);
             })
@@ -247,7 +247,7 @@ const WorkSchedule: React.FC = () => {
         setSelectedKey(record.key)
         setModalVisible(true);
       };
-    
+
       const handleCloseModal = () => {
         fetchDataFromAPI()
         setModalVisible(false);

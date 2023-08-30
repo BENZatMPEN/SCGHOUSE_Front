@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Modal, Form, Input, Button, Select } from 'antd';
-
+import React, {useEffect, useState} from 'react';
+import {Button, Form, Input, Modal, Select} from 'antd';
 import axios from 'axios';
 
 const { Option } = Select;
@@ -54,7 +53,7 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                     index
                 },
             };
-            const response = await axios.get('http://localhost:1880/api/schedule', config);
+            const response = await axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedule`, config);
             // console.log(response.data.data)
             form.setFieldsValue(response.data.data);
             setDataDay(response.data.data);
@@ -77,8 +76,8 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                     Authorization: `Bearer ${token}`,
                 }
             };
-            const response = await axios.post('http://localhost:1880/api/schedule/edit', requestData, config);
-
+            await axios.post(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedule/edit`, requestData, config);
+            await fetchDataFromAPI();
         } catch (error) {
             console.error('Error fetching data:', error);
         }

@@ -1,16 +1,16 @@
-import { SearchOutlined } from '@ant-design/icons';
-import { useNavigate } from "react-router-dom";
-import React, { useEffect, useRef, useState } from 'react';
+import {SearchOutlined} from '@ant-design/icons';
+import {useNavigate} from "react-router-dom";
+import React, {useEffect, useRef, useState} from 'react';
 import Highlighter from 'react-highlight-words';
-import type { InputRef } from 'antd';
-import { Button, Input, Space, Table, DatePicker } from 'antd';
-import type { ColumnType, ColumnsType } from 'antd/es/table';
-import type { FilterConfirmProps } from 'antd/es/table/interface';
+import type {InputRef} from 'antd';
+import {Button, DatePicker, Input, Space, Table} from 'antd';
+import type {ColumnsType, ColumnType} from 'antd/es/table';
+import type {FilterConfirmProps} from 'antd/es/table/interface';
 import axios from 'axios';
 import 'react-moment';
 import dayjs from 'dayjs';
-import { fetchToken } from './api/api';
-import moment from 'moment';
+import {fetchToken} from './api/api';
+
 interface DataType {
     key: string;
     recordDateTime: string;
@@ -205,7 +205,7 @@ const HouseReport: React.FC = () => {
             },
         };
 
-        return axios.get('http://localhost:1880/api/report/house', config)
+        return axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/report/house`, config)
             .then(response => {
                 console.log(response.data.data)
                 setData(response.data.data);
