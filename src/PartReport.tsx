@@ -9,6 +9,7 @@ import dayjs from 'dayjs';
 import {SearchOutlined} from '@ant-design/icons';
 import Highlighter from 'react-highlight-words';
 import {FilterConfirmProps} from 'antd/es/table/interface';
+import * as XLSX from "xlsx";
 
 interface DataType {
     key: React.Key;
@@ -39,14 +40,26 @@ interface DataType {
 
 type DataIndex = keyof DataType;
 
+interface Config {
+    headers: {
+        Authorization: string;
+    };
+    params?: {
+        startDate?: string | null;
+        endDate?: string | null;
+    };
+}
 const PartReport: React.FC = () => {
     const navigate = useNavigate();
-    const defaultDate = dayjs();
-    const [selectedDate, setSelectedDate] = useState<dayjs.Dayjs | null>(dayjs());
     const [data, setData] = useState([]);
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
     const searchInput = useRef<InputRef>(null);
+    const [startDate, setStartDate] = useState<dayjs.Dayjs | null>(null); // ระบุ Dayjs ใน useState
+    const [endDate, setEndDate] = useState<dayjs.Dayjs | null>(null); // ระบุ Dayjs ใน useState
+    const [disableSearch, setDisableSearch] = useState(true)
+    const [disableExport, setDisableExport] = useState(true)
+
     const handleSearch = (
         selectedKeys: string[],
         confirm: (param?: FilterConfirmProps) => void,
@@ -286,25 +299,40 @@ const PartReport: React.FC = () => {
     const dateFormat = 'YYYY/MM/DD';
     function fetchDataFromAPI() {
         const token = localStorage.getItem('access_token');
-        const config = {
+        const config: Config = {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
-            params: {
-                selectedDate: selectedDate?.format(dateFormat),
-            },
         };
+
+        config.params = {
+            startDate: startDate?.format(dateFormat),
+            endDate: endDate?.format(dateFormat),
+        }
 
         return axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/report/part`, config)
             .then(response => {
                 // console.log(response)
                 setData(response.data.data);
-
+                if (response.data?.data?.length > 0){
+                    setDisableExport(false)
+                }
             })
             .catch(error => {
                 console.error('Error fetching data:', error);
                 return [];
             });
+    }
+
+    function exportExcel() {
+        exportToExcel(data);
+    }
+
+    function exportToExcel(data: any[]) {
+        const ws = XLSX.utils.json_to_sheet(data);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+        XLSX.writeFile(wb, 'data' + '.xlsx');
     }
 
     const checkToken = async () => {
@@ -315,24 +343,70 @@ const PartReport: React.FC = () => {
     }
     useEffect(() => {
         checkToken();
-        async function fetchData() {
-            await fetchDataFromAPI();
-        }
-        fetchData();
+        // async function fetchData() {
+        //     await fetchDataFromAPI();
+        // }
+        // fetchData();
     }, [])
+
+    const handleStartDateChange = (date: dayjs.Dayjs | null) => {
+        setStartDate(date);
+        if (date !== null && endDate !== null) {
+            setDisableSearch(false)
+        } else {
+            setDisableSearch(true)
+        }
+    };
+
+    const handleEndDateChange = (date: dayjs.Dayjs | null) => {
+        setEndDate(date);
+        if (startDate !== null && date !== null) {
+            setDisableSearch(false)
+        } else {
+            setDisableSearch(true)
+        }
+    }
+
+    const disabledEndDate = (current: dayjs.Dayjs | null) => {
+        if (startDate !== null) {
+            return current !== null && current.isBefore(startDate);
+        }
+        return false;
+    };
 
     return (
         <div className='h-screen'>
             <h2 className='text-lg font'>Part Report</h2>
             <div className='my-5'>
-                <Space>
-                    <DatePicker
-                        defaultValue={defaultDate}
-                        format={dateFormat}
-                        onChange={(date) => setSelectedDate(date)}
-                    />
-                    <Button onClick={fetchDataFromAPI} >Search</Button>
-                </Space>
+                <div className='my-5 flex gap-2 items-end'>
+                    <div>
+                        <p className='text-xs'>start date</p>
+                        <DatePicker
+                            showTime={{format: 'HH:mm'}}
+                            format="YYYY-MM-DD HH:mm"
+                            onChange={handleStartDateChange}
+                            onOk={handleStartDateChange}
+                            value={startDate}
+                        />
+                    </div>
+                    <div>
+                        <p className='text-xs'>end date</p>
+                        <DatePicker
+                            showTime={{format: 'HH:mm'}}
+                            format="YYYY-MM-DD HH:mm"
+                            onChange={handleEndDateChange}
+                            onOk={handleEndDateChange}
+                            disabledDate={disabledEndDate}
+                            value={endDate}
+                        />
+                    </div>
+                    <div>
+                        <Button disabled={disableSearch} onClick={fetchDataFromAPI}>Search</Button>
+                    </div>
+                    <div>
+                        <Button disabled={disableExport} onClick={exportExcel}>Exports</Button>
+                    </div>
+                </div>
             </div>
             <Table
                 columns={columns}

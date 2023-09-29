@@ -48,7 +48,7 @@ const AppBar: React.FC<AppBarProps> = (props, context) => {
     } = theme.useToken();
 
     const onClick: MenuProps['onClick'] = (e) => {
-        console.log('click ', e);
+        // console.log('click ', e);
         // setCurrent(e.key);
     };
 

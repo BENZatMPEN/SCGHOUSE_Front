@@ -29,16 +29,12 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
     const [dataDay, setDataDay] = useState<any>({});
 
     useEffect(() => {
-
-
         async function fetchData() {
             await fetchDataFromAPI();
         }
 
-        fetchData();
         if (visible) {
             fetchData();
-
         }
     }, [visible]);
 
@@ -54,7 +50,8 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                 },
             };
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedule`, config);
-            // console.log(response.data.data)
+            console.log(response.data.data.status)
+            response.data.data.status = response.data.data.status === true ? 'Active' : 'Inactive'
             form.setFieldsValue(response.data.data);
             setDataDay(response.data.data);
         } catch (error) {
@@ -86,10 +83,10 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
     const handleFormSubmit = (values: IUpdateSchedule) => {
         async function updateSchedule(values: IUpdateSchedule) {
             await queryUpdateSchedule(values)
+            onClose();
         }
         updateSchedule(values);
-        // console.log('Form submitted with values:', values);
-        onClose();
+
     };
 
     return (
@@ -209,7 +206,6 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                         </Button>
                     </Form.Item>
                 </div>
-
             </Form>
         </Modal>
     );

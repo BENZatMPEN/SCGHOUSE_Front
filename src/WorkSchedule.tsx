@@ -193,17 +193,14 @@ const WorkSchedule: React.FC = () => {
             align: 'center',
             fixed: 'right',
             render: (text, record) => (
-                <div className='cursor-pointer' onClick={()=>handleOpenModal(record)}><EditOutlined /></div>
+                <div className='cursor-pointer' onClick={() => handleOpenModal(record)}><EditOutlined/></div>
             )
         },
     ];
 
-    const [open, setOpen] = useState(false);
     const [data, setData] = useState([]);
     const [modalVisible, setModalVisible] = useState(false);
     const [selectedKey, setSelectedKey] = useState(0);
-    const [confirmLoading, setConfirmLoading] = useState(false);
-    const [modalText, setModalText] = useState('Content of the modal');
 
     const navigate = useNavigate();
 
@@ -214,7 +211,6 @@ const WorkSchedule: React.FC = () => {
                 Authorization: `Bearer ${token}`,
             },
         };
-
         return axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedules`, config)
             .then(response => {
                 setData(response.data.data);
@@ -227,7 +223,7 @@ const WorkSchedule: React.FC = () => {
 
     const checkToken = async () => {
         const res = fetchToken();
-        if (await res === false) {
+        if (!await res) {
             navigate('/login');
         }
     }
@@ -236,22 +232,21 @@ const WorkSchedule: React.FC = () => {
         async function fetchData() {
             await fetchDataFromAPI();
         }
+
         checkToken();
         fetchData();
     }, [])
 
 
-
-    const handleOpenModal = (record:DataType) => {
-        // console.log(record)
+    const handleOpenModal = (record: DataType) => {
         setSelectedKey(record.key)
         setModalVisible(true);
-      };
+    };
 
-      const handleCloseModal = () => {
-        fetchDataFromAPI()
+    const handleCloseModal = () => {
+        fetchDataFromAPI();
         setModalVisible(false);
-      };
+    };
 
     return (
         <div className='h-screen'>
@@ -263,10 +258,10 @@ const WorkSchedule: React.FC = () => {
                     bordered
                     pagination={false}
                     size="middle"
-                    scroll={{ x: 'calc(700px + 50%)' }}
+                    scroll={{x: 'calc(700px + 50%)'}}
                 />
             </div>
-            <ModalForm visible={modalVisible} index={selectedKey} onClose={handleCloseModal} />
+            <ModalForm visible={modalVisible} index={selectedKey} onClose={handleCloseModal}/>
         </div>
     );
 };

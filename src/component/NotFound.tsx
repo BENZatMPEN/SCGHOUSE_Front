@@ -1,18 +1,12 @@
 import {useNavigate} from "react-router-dom";
 import {useEffect} from "react";
-import axios from "axios";
-import { fetchToken } from "../api/api";
+import {fetchToken} from "../api/api";
 
 const NotFound: React.FC = () => {
     const navigate = useNavigate();
-
-    const handleNavigateHome = () => {
-        navigate('/');
-    };
-
     const checkToken = async () => {
         const res = fetchToken();
-        if (await res === false){
+        if (!await res){
             navigate('/login');
         }
     }
@@ -20,10 +14,14 @@ const NotFound: React.FC = () => {
         checkToken();
     }, [])
 
+    const handleNavigateHome = () => {
+        navigate('/dashboard');
+    };
+
     return (
-        <div>
-            <h2 className='text-center'>Page not found</h2>
-            {/*<button onClick={handleNavigateHome}>Go to Home</button>*/}
+        <div className='text-center'>
+            <h2>Page not found</h2>
+            <button onClick={handleNavigateHome}>Go to Dashboard</button>
         </div>
     );
 };
