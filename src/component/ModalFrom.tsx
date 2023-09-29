@@ -1,6 +1,6 @@
-import React, {useEffect, useState} from 'react';
-import {Button, Form, Input, Modal, Select} from 'antd';
-import axios from 'axios';
+import React, { useCallback, useEffect, useState } from "react";
+import { Button, Form, Input, Modal, Select } from "antd";
+import axios from "axios";
 
 const { Option } = Select;
 interface IModalFormProps {
@@ -28,73 +28,64 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
     const [form] = Form.useForm();
     const [dataDay, setDataDay] = useState<any>({});
 
-    useEffect(() => {
-        async function fetchData() {
-            await fetchDataFromAPI();
-        }
-
-        if (visible) {
-            fetchData();
-        }
-    }, [visible]);
-
-    const fetchDataFromAPI = async () => {
+    const fetchDataFromAPI = useCallback(async () => {
         try {
-            const token = localStorage.getItem('access_token');
+            const token = localStorage.getItem("access_token");
             const config = {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-                params: {
-                    index
-                },
+                headers: { Authorization: `Bearer ${token}` },
+                params: { index },
             };
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedule`, config);
-            console.log(response.data.data.status)
-            response.data.data.status = response.data.data.status === true ? 'Active' : 'Inactive'
+            console.log(response.data.data.status);
+            response.data.data.status = response.data.data.status === true ? "Active" : "Inactive";
             form.setFieldsValue(response.data.data);
             setDataDay(response.data.data);
         } catch (error) {
-            console.error('Error fetching data:', error);
+            console.error("Error fetching data:", error);
         }
-    };
+    }, [form, index]);
 
     const queryUpdateSchedule = async (values: IUpdateSchedule) => {
         try {
             // console.log(values)
-            const token = localStorage.getItem('access_token');
+            const token = localStorage.getItem("access_token");
             const requestData = {
                 index: index,
-                data: values
+                data: values,
             };
 
             const config = {
                 headers: {
                     Authorization: `Bearer ${token}`,
-                }
+                },
             };
             await axios.post(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedule/edit`, requestData, config);
             await fetchDataFromAPI();
         } catch (error) {
-            console.error('Error fetching data:', error);
+            console.error("Error fetching data:", error);
         }
     };
 
     const handleFormSubmit = (values: IUpdateSchedule) => {
         async function updateSchedule(values: IUpdateSchedule) {
-            await queryUpdateSchedule(values)
+            await queryUpdateSchedule(values);
             onClose();
         }
         updateSchedule(values);
-
     };
+
+    useEffect(() => {
+        if (visible) {
+            fetchDataFromAPI();
+        }
+    }, [visible, fetchDataFromAPI]);
 
     return (
         <Modal title={`Day:${dataDay.day}`} open={visible} onCancel={onClose} footer={null}>
-            <Form form={form} onFinish={handleFormSubmit} >
-                <div className='border-b-2 my-5'></div>
+            <Form form={form} onFinish={handleFormSubmit}>
+                <div className="border-b-2 my-5"></div>
                 <div>
-                    <Form.Item className=' font-bold' name="status" label="status">
+                    <Form.Item className=" font-bold" name="status" label="status">
                         <Select
                             placeholder="Select a option and change input text above"
                             // onChange={onGenderChange}
@@ -104,12 +95,12 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                             <Option value="inactive">Inactive</Option>
                         </Select>
                     </Form.Item>
-                    <p className='font-bold'>Morning</p>
-                    <div className='flex gap-5'>
+                    <p className="font-bold">Morning</p>
+                    <div className="flex gap-5">
                         <div>
                             <div>
-                                <p className=' text-xs mt-3'>Start</p>
-                                <div className='flex gap-1'>
+                                <p className=" text-xs mt-3">Start</p>
+                                <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhMorningStart">
                                         <Input />
                                     </Form.Item>
@@ -121,8 +112,8 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                         </div>
                         <div>
                             <div>
-                                <p className=' text-xs mt-3'>End</p>
-                                <div className='flex gap-1'>
+                                <p className=" text-xs mt-3">End</p>
+                                <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhMorningEnd">
                                         <Input />
                                     </Form.Item>
@@ -136,12 +127,12 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                 </div>
 
                 <div>
-                    <p className='font-bold'>Afternoon</p>
-                    <div className='flex gap-5'>
+                    <p className="font-bold">Afternoon</p>
+                    <div className="flex gap-5">
                         <div>
                             <div>
-                                <p className=' text-xs mt-3'>Start</p>
-                                <div className='flex gap-1'>
+                                <p className=" text-xs mt-3">Start</p>
+                                <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhAfternoonStart">
                                         <Input />
                                     </Form.Item>
@@ -153,8 +144,8 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                         </div>
                         <div>
                             <div>
-                                <p className=' text-xs mt-3'>End</p>
-                                <div className='flex gap-1'>
+                                <p className=" text-xs mt-3">End</p>
+                                <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhAfternoonEnd">
                                         <Input />
                                     </Form.Item>
@@ -168,12 +159,12 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                 </div>
 
                 <div>
-                    <p className='font-bold'>Overtime</p>
-                    <div className='flex gap-5'>
+                    <p className="font-bold">Overtime</p>
+                    <div className="flex gap-5">
                         <div>
                             <div>
-                                <p className=' text-xs mt-3'>Start</p>
-                                <div className='flex gap-1'>
+                                <p className=" text-xs mt-3">Start</p>
+                                <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhOTStart">
                                         <Input />
                                     </Form.Item>
@@ -185,8 +176,8 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                         </div>
                         <div>
                             <div>
-                                <p className=' text-xs mt-3'>End</p>
-                                <div className='flex gap-1'>
+                                <p className=" text-xs mt-3">End</p>
+                                <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhOTEnd">
                                         <Input />
                                     </Form.Item>
@@ -199,9 +190,9 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                     </div>
                 </div>
 
-                <div className=' flex justify-end'>
+                <div className=" flex justify-end">
                     <Form.Item>
-                        <Button className=' bg-black' type="primary" htmlType="submit">
+                        <Button className=" bg-black" type="primary" htmlType="submit">
                             Submit
                         </Button>
                     </Form.Item>
