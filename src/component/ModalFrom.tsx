@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { Button, Form, Input, Modal, Select } from "antd";
+import React, {useCallback, useEffect, useState} from "react";
+import {Button, Form, Input, Modal, Select} from "antd";
 import axios from "axios";
 
 const { Option } = Select;
@@ -36,8 +36,9 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                 params: { index },
             };
             const response = await axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedule`, config);
-            console.log(response.data.data.status);
+            // console.log(response.data.data.status);
             response.data.data.status = response.data.data.status === true ? "Active" : "Inactive";
+            response.data.data.statusOT = response.data.data.statusOT === true ? "Active" : "Inactive";
             form.setFieldsValue(response.data.data);
             setDataDay(response.data.data);
         } catch (error) {
@@ -67,6 +68,7 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
     };
 
     const handleFormSubmit = (values: IUpdateSchedule) => {
+        // console.log(values);
         async function updateSchedule(values: IUpdateSchedule) {
             await queryUpdateSchedule(values);
             onClose();
@@ -102,10 +104,20 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                                 <p className=" text-xs mt-3">Start</p>
                                 <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhMorningStart">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                     <Form.Item label="mm" name="mmMorningStart">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                 </div>
                             </div>
@@ -115,10 +127,20 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                                 <p className=" text-xs mt-3">End</p>
                                 <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhMorningEnd">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                     <Form.Item label="mm" name="mmMorningEnd">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                 </div>
                             </div>
@@ -134,10 +156,20 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                                 <p className=" text-xs mt-3">Start</p>
                                 <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhAfternoonStart">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                     <Form.Item label="mm" name="mmAfternoonStart">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                 </div>
                             </div>
@@ -147,17 +179,37 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                                 <p className=" text-xs mt-3">End</p>
                                 <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhAfternoonEnd">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                     <Form.Item label="mm" name="mmAfternoonEnd">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
+                <div className="border-b-2 my-5"></div>
+                <Form.Item className=" font-bold" name="statusOT" label="statusOT">
+                    <Select
+                        placeholder="Select a option and change input text above"
+                        // onChange={onGenderChange}
+                        allowClear
+                    >
+                        <Option value="active">Active</Option>
+                        <Option value="inactive">Inactive</Option>
+                    </Select>
+                </Form.Item>
                 <div>
                     <p className="font-bold">Overtime</p>
                     <div className="flex gap-5">
@@ -166,10 +218,20 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                                 <p className=" text-xs mt-3">Start</p>
                                 <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhOTStart">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                     <Form.Item label="mm" name="mmOTStart">
-                                        <Input />
+                                    <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                 </div>
                             </div>
@@ -179,10 +241,20 @@ const ModalForm: React.FC<IModalFormProps> = ({ visible, index, onClose }) => {
                                 <p className=" text-xs mt-3">End</p>
                                 <div className="flex gap-1">
                                     <Form.Item label="HH" name="hhOTEnd">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                     <Form.Item label="mm" name="mmOTEnd">
-                                        <Input />
+                                        <Input
+                                            type="number"
+                                            onInput={(e) => {
+                                                e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '');
+                                            }}
+                                        />
                                     </Form.Item>
                                 </div>
                             </div>

@@ -1,15 +1,16 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import type { InputRef } from "antd";
-import { Button, DatePicker, Input, Space, Table } from "antd";
-import type { ColumnsType, ColumnType } from "antd/es/table";
+import {useNavigate} from "react-router-dom";
+import type {InputRef} from "antd";
+import {Button, DatePicker, Input, Space, Table} from "antd";
+import type {ColumnsType, ColumnType} from "antd/es/table";
 import dayjs from "dayjs";
-import { SearchOutlined } from "@ant-design/icons";
+import {SearchOutlined} from "@ant-design/icons";
 import Highlighter from "react-highlight-words";
-import { FilterConfirmProps } from "antd/es/table/interface";
+import {FilterConfirmProps} from "antd/es/table/interface";
 import * as XLSX from "xlsx";
 import LayoutComp from "../component/Layout";
+import "../styles/global.css";
 
 interface DataType {
     key: React.Key;
@@ -56,9 +57,9 @@ const PartReport: React.FC = () => {
     const [searchText, setSearchText] = useState("");
     const [searchedColumn, setSearchedColumn] = useState("");
     const searchInput = useRef<InputRef>(null);
-    const [startDate, setStartDate] = useState<dayjs.Dayjs | null>(null); // ระบุ Dayjs ใน useState
-    const [endDate, setEndDate] = useState<dayjs.Dayjs | null>(null); // ระบุ Dayjs ใน useState
-    const [disableSearch, setDisableSearch] = useState(true);
+    const [startDate, setStartDate] = useState<dayjs.Dayjs | null>(dayjs().startOf('month'));
+    const [endDate, setEndDate] = useState<dayjs.Dayjs | null>(dayjs().endOf('month'));
+    const [disableSearch, setDisableSearch] = useState(false);
     const [disableExport, setDisableExport] = useState(true);
 
     const handleSearch = (
@@ -157,15 +158,15 @@ const PartReport: React.FC = () => {
             width: 180,
             dataIndex: "record_date_time",
             key: "record_date_time",
-            fixed: "left",
+            // fixed: "left",
             ...getColumnSearchProps("record_date_time"),
         },
         {
             title: "House Name",
-            width: 150,
+            width: 200,
             dataIndex: "house_name",
             key: "house_name",
-            fixed: "left",
+            // fixed: "left",
             ...getColumnSearchProps("house_name"),
         },
         {
@@ -189,6 +190,42 @@ const PartReport: React.FC = () => {
             width: 100,
         },
         {
+            title: "Type Unit",
+            dataIndex: "type_unit",
+            key: "type_unit",
+            width: 100,
+        },
+        {
+            title: "Unit Size",
+            dataIndex: "unit_size",
+            key: "unit_size",
+            width: 100,
+        },
+        {
+            title: "Area for B",
+            dataIndex: "area_for_b",
+            key: "area_for_b",
+            width: 100,
+        },
+        {
+            title: "Type Stair for R",
+            dataIndex: "type_stair_for_r",
+            key: "type_stair_for_r",
+            width: 150,
+        },
+        {
+            title: "House Type",
+            dataIndex: "house_type",
+            key: "house_type",
+            width: 150,
+        },
+        {
+            title: "Type",
+            dataIndex: "type",
+            key: "type",
+            width: 100,
+        },
+        {
             title: "Total Unit",
             dataIndex: "total_unit",
             key: "total_unit",
@@ -198,14 +235,18 @@ const PartReport: React.FC = () => {
             title: "MJ Date",
             dataIndex: "mj_date",
             key: "mj_date",
-            width: 100,
+            width: 200,
+            // render: (text) => {
+            //     const date = new Date(text);
+            //     return <span>{date.toLocaleDateString('en-GB')}</span>;
+            // },
         },
-        {
-            title: "MJ Date/Time",
-            dataIndex: "mj_date_time",
-            key: "mj_date_time",
-            width: 150,
-        },
+        // {
+        //     title: "MJ Date/Time",
+        //     dataIndex: "mj_date_time",
+        //     key: "mj_date_time",
+        //     width: 150,
+        // },
         {
             title: "Installation Date",
             dataIndex: "installation_date",
@@ -222,12 +263,6 @@ const PartReport: React.FC = () => {
             title: "weight (kg)",
             dataIndex: "weight",
             key: "weight",
-            width: 150,
-        },
-        {
-            title: "CT(Min) @MJ",
-            dataIndex: "ct_mj",
-            key: "ct_mj",
             width: 150,
         },
         {
@@ -302,6 +337,12 @@ const PartReport: React.FC = () => {
             key: "ct_weight",
             width: 150,
         },
+        {
+            title: "CT(Day) Sum",
+            dataIndex: "ct_sum",
+            key: "ct_sum",
+            width: 150,
+        },
     ];
 
     const fetchDataFromAPI = useCallback(async () => {
@@ -365,7 +406,7 @@ const PartReport: React.FC = () => {
 
     useEffect(() => {
         const token = localStorage.getItem("access_token");
-       
+
         if (token) {
             fetchDataFromAPI();
         } else {
@@ -376,12 +417,15 @@ const PartReport: React.FC = () => {
     return (
         <LayoutComp>
             <div className="h-screen">
-                <h2 className="text-lg font">Part Report</h2>
-                <div className="my-5">
-                    <div className="my-5 flex gap-2 items-end">
+                <h2 className="text-2xl text-dark-01 font-bold">Part Report</h2>
+                {/* <div className="my-5"> */}
+                    <div className="my-8 flex gap-2 items-end">
                         <div>
-                            <p className="text-xs">start date</p>
+                            <label htmlFor="startDate" className="block text-sm text-dark-01 mb-2">
+                                Start date
+                            </label>
                             <DatePicker
+                                className="h-[45px]"
                                 showTime={{ format: "HH:mm" }}
                                 format="YYYY-MM-DD HH:mm"
                                 onChange={handleStartDateChange}
@@ -390,8 +434,11 @@ const PartReport: React.FC = () => {
                             />
                         </div>
                         <div>
-                            <p className="text-xs">end date</p>
+                            <label htmlFor="endDate" className="block text-sm text-dark-01 mb-2">
+                                End date
+                            </label>
                             <DatePicker
+                                className="h-[45px]"
                                 showTime={{ format: "HH:mm" }}
                                 format="YYYY-MM-DD HH:mm"
                                 onChange={handleEndDateChange}
@@ -401,17 +448,23 @@ const PartReport: React.FC = () => {
                             />
                         </div>
                         <div>
-                            <Button disabled={disableSearch} onClick={fetchDataFromAPI}>
+                            <Button
+                                className="h-[45px] min-w-[100px] text-white bg-dark-blue-01"
+                                disabled={disableSearch}
+                                onClick={fetchDataFromAPI}>
                                 Search
                             </Button>
                         </div>
                         <div>
-                            <Button disabled={disableExport} onClick={exportExcel}>
+                            <Button
+                                className="h-[45px]  min-w-[100px] text-white bg-red-01"
+                                disabled={disableExport}
+                                onClick={exportExcel}>
                                 Exports
                             </Button>
                         </div>
                     </div>
-                </div>
+                {/* </div> */}
                 <Table className="global-table" columns={columns} dataSource={data} scroll={{ x: 1500, y: 400 }} />
             </div>
         </LayoutComp>

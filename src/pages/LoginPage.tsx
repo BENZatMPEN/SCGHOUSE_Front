@@ -1,13 +1,14 @@
-import { FC } from "react";
-import { useNavigate } from "react-router-dom";
-import { Avatar, Box, Button, TextField, Typography } from "@mui/material";
-import { useFormik } from "formik";
+import {FC, useState} from "react";
+import {useNavigate} from "react-router-dom";
+import {Avatar, Box, Button, TextField, Typography} from "@mui/material";
+import {useFormik} from "formik";
 import axios from "axios";
 import * as Yup from "yup";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 
 const LoginPage: FC = () => {
     const navigate = useNavigate();
+    const [messageError, setMessageError] = useState("");
     const formik = useFormik({
         initialValues: {
             username: "",
@@ -30,7 +31,10 @@ const LoginPage: FC = () => {
                         navigate("/house-report");
                     }
                 })
-                .catch((e) => console.error(e));
+                .catch((e) => {
+                    setMessageError(e.response.data.message);
+                    console.error(e)
+                });
         },
     });
 
@@ -86,6 +90,9 @@ const LoginPage: FC = () => {
                                 </Typography>
                             )}
                     </Box>
+                    {messageError && (
+                        <Typography className="text-sm text-red-01 -mt-[2.5rem] mb-[3rem]">{messageError}</Typography>
+                    )}
                     {/* <FormControlLabel control={<Checkbox value="remember" />} label="Remember me" /> */}
                     <Button
                         type="submit"

@@ -1,11 +1,12 @@
-import { FC } from "react";
-import { Route, Routes } from "react-router-dom";
+import {FC} from "react";
+import {Route, Routes} from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import RedirectPage from "./pages/RedirectPage";
 import HouseReport from "./pages/HouseReport";
 import PartReport from "./pages/PartReport";
 import WorkSchedule from "./pages/WorkSchedule";
+import LogUpdatePage from "./pages/LogUpdatePage";
 
 const App: FC = () => {
     return (
@@ -17,7 +18,7 @@ const App: FC = () => {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/part-report" element={<PartReport />} />
                 <Route path="/work-schedule" element={<WorkSchedule />} />
-
+                <Route path="/log-update" element={<LogUpdatePage />} />
                 {/* <Route path="/register" element={<Register />}></Route> */}
             </Routes>
         </>

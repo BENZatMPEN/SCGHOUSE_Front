@@ -1,7 +1,7 @@
-import { Box, Typography } from "@mui/material";
-import { Layout } from "antd";
-import { FC, ReactNode, useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import {Box, Typography} from "@mui/material";
+import {Layout} from "antd";
+import {FC, ReactNode, useEffect, useState} from "react";
+import {useLocation, useNavigate} from "react-router-dom";
 
 const { Header, Sider, Content } = Layout;
 
@@ -35,6 +35,11 @@ const items = [
         label: "Work Schedule",
         url: "/work-schedule",
     },
+    {
+        key: "log-update",
+        label: "Log Update",
+        url: "/log-update",
+    },
 ];
 
 const LayoutComp: FC<LayoutCompProps> = ({ children }) => {
@@ -55,7 +60,10 @@ const LayoutComp: FC<LayoutCompProps> = ({ children }) => {
             setActiveKey("part-report");
         } else if (location.pathname.includes("/work-schedule")) {
             setActiveKey("work-schedule");
-        } else {
+        } else if (location.pathname.includes("/log-update")) {
+            setActiveKey("log-update");
+        }
+        else {
             setActiveKey("house-report");
         }
     }, [location]);
@@ -66,7 +74,7 @@ const LayoutComp: FC<LayoutCompProps> = ({ children }) => {
                 <Box className="py-5 px-10">
                     <Typography className="text-white text-xl font-bold uppercase">Dashboard</Typography>
                 </Box>
-                <Box component="ul" className="min-h-full flex flex-col">
+                <Box component="ul" className="flex flex-col">
                     {items.map((item) => (
                         <Box
                             key={item.key}

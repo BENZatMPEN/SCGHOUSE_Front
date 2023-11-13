@@ -41,6 +41,12 @@ const items: MenuProps['items'] = [
             <Link to="/work-schedule">Work Schedule</Link>
         ),
     },
+    {
+        key: '4',
+        label: (
+            <Link to="/log-update">Log Update</Link>
+        ),
+    },
 ]
 const AppBar: React.FC<AppBarProps> = (props, context) => {
     const {
