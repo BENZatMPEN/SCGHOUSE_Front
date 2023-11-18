@@ -5,12 +5,6 @@ import {useCallback, useEffect, useState} from "react";
 import axios from "axios";
 import dayjs from "dayjs";
 
-export interface Pagination {
-    current: number
-    pageSize: number
-    total: number
-}
-
 
 interface Config {
     headers: {
@@ -28,11 +22,6 @@ const LogUpdatePage: React.FC = () => {
     const [startDate, setStartDate] = useState<dayjs.Dayjs | null>(dayjs().startOf('month'));
     const [endDate, setEndDate] = useState<dayjs.Dayjs | null>(dayjs().endOf('month'));
     const [disableSearch, setDisableSearch] = useState(false);
-    const [pagination, setPagination] = useState<Pagination>({
-        current: 1,
-        pageSize: 10,
-        total: 0,
-    })
     const fetchDataFromAPI = useCallback(async () => {
         const token = localStorage.getItem("access_token");
         const config: Config = {
@@ -91,20 +80,6 @@ const LogUpdatePage: React.FC = () => {
         const token = localStorage.getItem("access_token");
         if (token) fetchDataFromAPI();
     }, [fetchDataFromAPI]);
-
-    const request =
-    {
-        "house_code": "SS22C03B1",
-        "installation_date": "22032023"
-    };
-    const dataSource = [
-        {
-            key: '1',
-            created_date: '2023-11-05T17:26:31.650Z',
-            request: JSON.stringify(request),
-            response_msg: 'ไม่พบข้อมูล hose_code',
-        },
-    ];
 
     const columns = [
         {

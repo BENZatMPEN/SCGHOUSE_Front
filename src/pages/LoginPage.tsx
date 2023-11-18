@@ -1,7 +1,7 @@
-import {FC, useState} from "react";
-import {useNavigate} from "react-router-dom";
-import {Avatar, Box, Button, TextField, Typography} from "@mui/material";
-import {useFormik} from "formik";
+import { FC, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Avatar, Box, Button, TextField, Typography } from "@mui/material";
+import { useFormik } from "formik";
 import axios from "axios";
 import * as Yup from "yup";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
@@ -32,8 +32,12 @@ const LoginPage: FC = () => {
                     }
                 })
                 .catch((e) => {
-                    setMessageError(e.response.data.message);
-                    console.error(e)
+                    if (e?.response !== undefined) {
+                        setMessageError(e?.response?.data?.message);
+                    } else {
+                        setMessageError(e.message);
+                    }
+                    console.error(e?.response)
                 });
         },
     });

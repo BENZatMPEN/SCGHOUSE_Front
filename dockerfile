@@ -10,11 +10,14 @@ COPY package*.json ./
 # Step 4: Install dependencies
 RUN npm install
 
-# Step 5: Copy the rest of the application
+# Step 5: Install serve
+RUN npm install -g serve
+
+# Step 6: Copy the rest of the application
 COPY . .
 
-# Step 6: Expose the port
+# Step 7: Expose the port
 EXPOSE 3000
 
-# Step 7: Specify the command to run the application
-CMD [ "npm", "start" ]
+# Step 8: Specify the command to run the application
+CMD [ "serve", "-s", "build" ]
