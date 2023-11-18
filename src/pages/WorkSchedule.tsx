@@ -1,28 +1,29 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { Table, Tag } from "antd";
-import type { ColumnsType } from "antd/es/table";
-import { EditOutlined } from "@ant-design/icons";
+import {useNavigate} from "react-router-dom";
+import {Table, Tag} from "antd";
+import type {ColumnsType} from "antd/es/table";
+import {EditOutlined} from "@ant-design/icons";
 import ModalForm from "../component/ModalFrom";
 import LayoutComp from "../component/Layout";
+import "../styles/global.css";
 
 interface DataType {
     key: number;
     day: String;
     status: boolean;
-    hhMorningStart: String;
-    mmMorningStart: String;
-    hhMorningEnd: String;
-    mmMorningEnd: String;
-    hhAfternoonStart: String;
-    mmAfternoonStart: String;
-    hhAfternoonEnd: String;
-    mmAfternoonEnd: String;
-    hhOTStart: String;
-    mmOTStart: String;
-    hhOTEnd: String;
-    mmOTEnd: String;
+    hhMorningStart: Number;
+    mmMorningStart: Number;
+    hhMorningEnd: Number;
+    mmMorningEnd: Number;
+    hhAfternoonStart: Number;
+    mmAfternoonStart: Number;
+    hhAfternoonEnd: Number;
+    mmAfternoonEnd: Number;
+    hhOTStart: Number;
+    mmOTStart: Number;
+    hhOTEnd: Number;
+    mmOTEnd: Number;
 }
 
 let columns: ColumnsType<DataType>;
@@ -41,7 +42,7 @@ const WorkSchedule: React.FC = () => {
             title: "Status",
             dataIndex: "status",
             key: "status",
-            width: 50,
+            width: 30,
             align: "center",
             // render: (_, record) => (
             //     <Space size="middle">
@@ -101,7 +102,7 @@ const WorkSchedule: React.FC = () => {
             ],
         },
         {
-            title: "Morning",
+            title: "Afternoon",
             children: [
                 {
                     title: "Start",
@@ -144,8 +145,22 @@ const WorkSchedule: React.FC = () => {
             ],
         },
         {
-            title: "Morning",
+            title: "OT",
             children: [
+                {
+                    title: "statusOT",
+                    dataIndex: "statusOT",
+                    key: "statusOT",
+                    width: 30,
+                    align: "center",
+                    render: (text) =>
+                        text === true ? (
+                            <Tag color={"green"}>Active</Tag>
+                        ) : (
+                            // <div className='text-green-600'>{text}</div>
+                            <Tag color={"red"}>Inactive</Tag>
+                        ),
+                },
                 {
                     title: "Start",
                     children: [
@@ -230,7 +245,7 @@ const WorkSchedule: React.FC = () => {
 
     useEffect(() => {
         const token = localStorage.getItem("access_token");
-        
+
         if (token) {
             fetchDataFromAPI();
         } else {
@@ -241,7 +256,7 @@ const WorkSchedule: React.FC = () => {
     return (
         <LayoutComp>
             <div className="h-screen">
-                <h2 className="text-lg font">Work Schedule</h2>
+            <h2 className="text-2xl text-dark-01 font-bold">Work Schedule</h2>
                 <div className="my-5">
                     <Table
                         columns={columns}

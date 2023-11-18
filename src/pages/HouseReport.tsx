@@ -1,15 +1,16 @@
-import { SearchOutlined } from "@ant-design/icons";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import {SearchOutlined} from "@ant-design/icons";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import Highlighter from "react-highlight-words";
-import type { InputRef } from "antd";
-import { Button, DatePicker, Input, Space, Table } from "antd";
-import type { ColumnsType, ColumnType } from "antd/es/table";
-import type { FilterConfirmProps } from "antd/es/table/interface";
+import type {InputRef} from "antd";
+import {Button, DatePicker, Input, Space, Table} from "antd";
+import type {ColumnsType, ColumnType} from "antd/es/table";
+import type {FilterConfirmProps} from "antd/es/table/interface";
 import axios from "axios";
 import "react-moment";
 import dayjs from "dayjs";
 import * as XLSX from "xlsx";
 import LayoutComp from "../component/Layout";
+import "../styles/global.css";
 
 interface DataType {
     key: string;
@@ -42,9 +43,9 @@ const HouseReport: React.FC = () => {
     const [data, setData] = useState([]);
     const [searchText, setSearchText] = useState("");
     const [searchedColumn, setSearchedColumn] = useState("");
-    const [startDate, setStartDate] = useState<dayjs.Dayjs | null>(dayjs());
-    const [endDate, setEndDate] = useState<dayjs.Dayjs | null>(dayjs().add(1, "day"));
-    const [disableSearch, setDisableSearch] = useState(true);
+    const [startDate, setStartDate] = useState<dayjs.Dayjs | null>(dayjs().startOf('month'));
+    const [endDate, setEndDate] = useState<dayjs.Dayjs | null>(dayjs().endOf('month'));
+    const [disableSearch, setDisableSearch] = useState(false);
     const [disableExport, setDisableExport] = useState(true);
 
     const handleSearch = (
@@ -150,6 +151,7 @@ const HouseReport: React.FC = () => {
             dataIndex: "houseName",
             key: "houseName",
             ...getColumnSearchProps("houseName"),
+            width: 200,
         },
         {
             title: "House Code",
@@ -168,19 +170,29 @@ const HouseReport: React.FC = () => {
             dataIndex: "mjDate",
             key: "mjDate",
             ...getColumnSearchProps("mjDate"),
+            width: 200,
+            // render: (text) => {
+            //     const date = new Date(text);
+            //     return <span>{date.toLocaleDateString('en-GB')}</span>;
+            // },
         },
-        {
-            title: "MJ Date/Time",
-            dataIndex: "mjDateTime",
-            key: "mjDateTime",
-            ...getColumnSearchProps("mjDateTime"),
-        },
+        // {
+        //     title: "MJ Date/Time",
+        //     dataIndex: "mjDateTime",
+        //     key: "mjDateTime",
+        //     ...getColumnSearchProps("mjDateTime"),
+        //     width: 200,
+        // },
         {
             title: "Installation Date",
             dataIndex: "installationDate",
             key: "installationDate",
             width: 200,
             ...getColumnSearchProps("installationDate"),
+            // render: (text) => {
+            //     const formattedDate = text.replace(/(\d{2})(\d{2})(\d{4})/, "$1/$2/$3");
+            //     return <span>{formattedDate}</span>;
+            // },
         },
         {
             title: "All Part Finish Date/Time",
@@ -188,6 +200,12 @@ const HouseReport: React.FC = () => {
             key: "allPartFinish",
             width: 250,
             ...getColumnSearchProps("allPartFinish"),
+            render: (text) => {
+                if (text === "Invalid date") {
+                    return <span>{""}</span>;
+                }
+                return <span>{text}</span>;
+            }
         },
         {
             title: "Duration",
@@ -204,12 +222,10 @@ const HouseReport: React.FC = () => {
                 Authorization: `Bearer ${token}`,
             },
         };
-
         config.params = {
             startDate: startDate?.format(dateFormat),
             endDate: endDate?.format(dateFormat),
         };
-
         axios
             .get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/report/house`, config)
             .then((response) => {
@@ -217,6 +233,8 @@ const HouseReport: React.FC = () => {
 
                 if (response.data?.data?.length > 0) {
                     setDisableExport(false);
+                } else {
+                    setDisableExport(true);
                 }
             })
             .catch((error) => {
@@ -262,6 +280,14 @@ const HouseReport: React.FC = () => {
         const token = localStorage.getItem("access_token");
         if (token) fetchDataFromAPI();
     }, [fetchDataFromAPI]);
+
+    // useEffect(() => {
+    //     const firstDayOfMonth = dayjs().startOf('month');
+    //     const lastDayOfMonth = dayjs().endOf('month');
+    //     setStartDate(firstDayOfMonth);
+    //     setEndDate(lastDayOfMonth);
+    //     setDisableSearch(false);
+    // }, []);
 
     return (
         <LayoutComp>

@@ -11,6 +11,7 @@ module.exports = {
                 "purple-01": "#9c27b0",
                 "light-purple-01": "#f0eef7",
                 "red-01": "#cc0000",
+                "red": "#ff0000",
             },
         },
     },
