@@ -11,6 +11,7 @@ import dayjs from "dayjs";
 import * as XLSX from "xlsx";
 import LayoutComp from "../component/Layout";
 import "../styles/global.css";
+import { useNavigate } from 'react-router-dom';
 
 interface DataType {
     key: string;
@@ -38,6 +39,7 @@ interface Config {
 type DataIndex = keyof DataType;
 
 const HouseReport: React.FC = () => {
+    const navigate = useNavigate();
     const dateFormat = "YYYY/MM/DDTHH:mm:ss";
     const searchInput = useRef<InputRef>(null);
     const [data, setData] = useState([]);
@@ -226,8 +228,7 @@ const HouseReport: React.FC = () => {
             startDate: startDate?.format(dateFormat),
             endDate: endDate?.format(dateFormat),
         };
-        axios
-            .get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/report/house`, config)
+        axios.get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/report/house`, config)
             .then((response) => {
                 setData(response.data.data);
 
@@ -239,6 +240,7 @@ const HouseReport: React.FC = () => {
             })
             .catch((error) => {
                 console.error("Error fetching data:", error);
+                navigate('/login');
             });
     }, [startDate, endDate]);
 

@@ -230,7 +230,10 @@ const WorkSchedule: React.FC = () => {
         axios
             .get(`${process.env.REACT_APP_BACKEND_API_ENDPOINT}/api/schedules`, config)
             .then((response) => setData(response.data.data))
-            .catch((error) => console.error("Error fetching data:", error));
+            .catch((error) => {
+                console.error("Error fetching data:", error);
+                navigate("/login");
+            });
     }, []);
 
     const handleOpenModal = (record: DataType) => {

@@ -4,6 +4,7 @@ import "../styles/global.css";
 import {useCallback, useEffect, useState} from "react";
 import axios from "axios";
 import dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 
 
 interface Config {
@@ -17,6 +18,7 @@ interface Config {
 }
 
 const LogUpdatePage: React.FC = () => {
+    const navigate = useNavigate();
     const dateFormat = "YYYY/MM/DDTHH:mm:ss";
     const [data, setData] = useState<any>([]);
     const [startDate, setStartDate] = useState<dayjs.Dayjs | null>(dayjs().startOf('month'));
@@ -48,6 +50,7 @@ const LogUpdatePage: React.FC = () => {
             })
             .catch((error) => {
                 console.error("Error fetching data:", error);
+                navigate('/login');
             });
     }, [ startDate, endDate]);
 

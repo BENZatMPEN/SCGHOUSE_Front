@@ -1,13 +1,13 @@
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
-import {useNavigate} from "react-router-dom";
-import type {InputRef} from "antd";
-import {Button, DatePicker, Input, Space, Table} from "antd";
-import type {ColumnsType, ColumnType} from "antd/es/table";
+import { useNavigate } from "react-router-dom";
+import type { InputRef } from "antd";
+import { Button, DatePicker, Input, Space, Table } from "antd";
+import type { ColumnsType, ColumnType } from "antd/es/table";
 import dayjs from "dayjs";
-import {SearchOutlined} from "@ant-design/icons";
+import { SearchOutlined } from "@ant-design/icons";
 import Highlighter from "react-highlight-words";
-import {FilterConfirmProps} from "antd/es/table/interface";
+import { FilterConfirmProps } from "antd/es/table/interface";
 import * as XLSX from "xlsx";
 import LayoutComp from "../component/Layout";
 import "../styles/global.css";
@@ -367,7 +367,10 @@ const PartReport: React.FC = () => {
                     setDisableExport(false);
                 }
             })
-            .catch((error) => console.error("Error fetching data:", error));
+            .catch((error) => {
+                console.error("Error fetching data:", error);
+                navigate('/login');
+            });
     }, [startDate, endDate]);
 
     const exportExcel = () => exportToExcel(data);
@@ -419,51 +422,51 @@ const PartReport: React.FC = () => {
             <div className="h-screen">
                 <h2 className="text-2xl text-dark-01 font-bold">Part Report</h2>
                 {/* <div className="my-5"> */}
-                    <div className="my-8 flex gap-2 items-end">
-                        <div>
-                            <label htmlFor="startDate" className="block text-sm text-dark-01 mb-2">
-                                Start date
-                            </label>
-                            <DatePicker
-                                className="h-[45px]"
-                                showTime={{ format: "HH:mm" }}
-                                format="YYYY-MM-DD HH:mm"
-                                onChange={handleStartDateChange}
-                                onOk={handleStartDateChange}
-                                value={startDate}
-                            />
-                        </div>
-                        <div>
-                            <label htmlFor="endDate" className="block text-sm text-dark-01 mb-2">
-                                End date
-                            </label>
-                            <DatePicker
-                                className="h-[45px]"
-                                showTime={{ format: "HH:mm" }}
-                                format="YYYY-MM-DD HH:mm"
-                                onChange={handleEndDateChange}
-                                onOk={handleEndDateChange}
-                                disabledDate={disabledEndDate}
-                                value={endDate}
-                            />
-                        </div>
-                        <div>
-                            <Button
-                                className="h-[45px] min-w-[100px] text-white bg-dark-blue-01"
-                                disabled={disableSearch}
-                                onClick={fetchDataFromAPI}>
-                                Search
-                            </Button>
-                        </div>
-                        <div>
-                            <Button
-                                className="h-[45px]  min-w-[100px] text-white bg-red-01"
-                                disabled={disableExport}
-                                onClick={exportExcel}>
-                                Exports
-                            </Button>
-                        </div>
+                <div className="my-8 flex gap-2 items-end">
+                    <div>
+                        <label htmlFor="startDate" className="block text-sm text-dark-01 mb-2">
+                            Start date
+                        </label>
+                        <DatePicker
+                            className="h-[45px]"
+                            showTime={{ format: "HH:mm" }}
+                            format="YYYY-MM-DD HH:mm"
+                            onChange={handleStartDateChange}
+                            onOk={handleStartDateChange}
+                            value={startDate}
+                        />
                     </div>
+                    <div>
+                        <label htmlFor="endDate" className="block text-sm text-dark-01 mb-2">
+                            End date
+                        </label>
+                        <DatePicker
+                            className="h-[45px]"
+                            showTime={{ format: "HH:mm" }}
+                            format="YYYY-MM-DD HH:mm"
+                            onChange={handleEndDateChange}
+                            onOk={handleEndDateChange}
+                            disabledDate={disabledEndDate}
+                            value={endDate}
+                        />
+                    </div>
+                    <div>
+                        <Button
+                            className="h-[45px] min-w-[100px] text-white bg-dark-blue-01"
+                            disabled={disableSearch}
+                            onClick={fetchDataFromAPI}>
+                            Search
+                        </Button>
+                    </div>
+                    <div>
+                        <Button
+                            className="h-[45px]  min-w-[100px] text-white bg-red-01"
+                            disabled={disableExport}
+                            onClick={exportExcel}>
+                            Exports
+                        </Button>
+                    </div>
+                </div>
                 {/* </div> */}
                 <Table className="global-table" columns={columns} dataSource={data} scroll={{ x: 1500, y: 400 }} />
             </div>
