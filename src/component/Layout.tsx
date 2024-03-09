@@ -40,6 +40,11 @@ const items = [
         label: "Log Update",
         url: "/log-update",
     },
+    {
+        key: "log-cross-zone",
+        label: "Log Cross Zone",
+        url: "/log-cross-zone",
+    },
 ];
 
 const LayoutComp: FC<LayoutCompProps> = ({ children }) => {
@@ -62,6 +67,8 @@ const LayoutComp: FC<LayoutCompProps> = ({ children }) => {
             setActiveKey("work-schedule");
         } else if (location.pathname.includes("/log-update")) {
             setActiveKey("log-update");
+        } else if (location.pathname.includes("/log-cross-zone")) {
+            setActiveKey("log-cross-zone");
         }
         else {
             setActiveKey("house-report");

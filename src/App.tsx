@@ -7,6 +7,7 @@ import HouseReport from "./pages/HouseReport";
 import PartReport from "./pages/PartReport";
 import WorkSchedule from "./pages/WorkSchedule";
 import LogUpdatePage from "./pages/LogUpdatePage";
+import LogCrossZonePage from "./pages/LogCrossZonePage";
 
 const App: FC = () => {
     return (
@@ -19,6 +20,7 @@ const App: FC = () => {
                 <Route path="/part-report" element={<PartReport />} />
                 <Route path="/work-schedule" element={<WorkSchedule />} />
                 <Route path="/log-update" element={<LogUpdatePage />} />
+                <Route path="/log-cross-zone" element={<LogCrossZonePage />} />
                 {/* <Route path="/register" element={<Register />}></Route> */}
             </Routes>
         </>
