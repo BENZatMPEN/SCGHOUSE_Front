@@ -17,10 +17,6 @@ db.createCollection('part_production_records')
 db.createCollection('production_data')
 db.createCollection('qr_data')
 db.createCollection('zone1_production_data')
-// Add index
-db.getCollection("history_work_schedule").createIndex({ "date": 1 })
-db.getCollection("house_production_records").createIndex({ "house_code": 1, "house_name": 1, "total_unit": 1 })
-db.getCollection("users").createIndex({ "username": 1 })
 // Insert data
 db.createCollection('users')
 db.users.insert([
@@ -306,3 +302,8 @@ db.work_schedule.insert([
     "index": 1
   }
 ]);
+
+// Add index
+db.getCollection("history_work_schedule").createIndex({ "date": 1 })
+db.getCollection("house_production_records").createIndex({ "house_code": 1, "house_name": 1, "total_unit": 1 })
+db.getCollection("users").createIndex({ "username": 1 })
