@@ -11,10 +11,13 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: ajbear1969
+    restart: always
+
   client:
     image: production-anslysis-dashboard
     ports:
       - "8000:3000"
     environment:
-      REACT_APP_BACKEND_API_ENDPOINT: http://localhost:2300
+      REACT_APP_BACKEND_API_ENDPOINT: http://192.168.150.45:2300
     command: npm start
+    restart: always
