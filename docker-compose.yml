@@ -16,8 +16,7 @@ services:
   client:
     image: production-anslysis-dashboard
     ports:
-      - "8000:3000"
-    environment:
-      REACT_APP_BACKEND_API_ENDPOINT: http://192.168.150.45:2300
-    command: npm start
+      - "8000:8000"
+    command: node server.js
     restart: always
+    network_mode: host

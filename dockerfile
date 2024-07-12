@@ -8,7 +8,7 @@ WORKDIR /usr/src/app
 COPY package*.json ./
 
 # Step 4: Install dependencies
-RUN npm ci
+RUN npm install
 
 # Step 5: Install express and http-proxy-middleware
 RUN npm install express http-proxy-middleware
