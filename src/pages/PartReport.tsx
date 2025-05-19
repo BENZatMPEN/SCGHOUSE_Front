@@ -13,14 +13,14 @@ import LayoutComp from '../component/Layout';
 import '../styles/global.css';
 import { SKIP_UNIT_OPTION } from '../constants/constant';
 import { ModalFormWeight } from '../component/part-report/ModalWeight';
-import { updateSkipUit } from '../api/part-report';
+import { updateSkipUit, updateWeight } from '../api/part-report';
 
 export interface DataType {
   key: React.Key;
   record_date_time: string;
   house_name: string;
   current_zone: string;
-  id_production_data:string;
+  id_production_data: string;
   house_code: string;
   part_order: string;
   type: string;
@@ -84,33 +84,30 @@ const PartReport: React.FC = () => {
   };
 
   const handleChange = async (value: string, recordKey: string) => {
-    const body = { target_zone : Number(value)}
-    const updateAPIs = await updateSkipUit(recordKey, body)
-    console.log('APIs update skip:',updateAPIs);
+    const body = { target_zone: Number(value) };
+    const updateAPIs = await updateSkipUit(recordKey, body);
+    
     if (updateAPIs?.data.code === 'SUCCESS') {
-      fetchDataFromAPI()
+      fetchDataFromAPI();
     }
-    // setData((prev) =>
-    //   prev.map((item) => {
-    //     if (item.key === recordKey) {
-    //       const currentIndex = SKIP_UNIT_OPTION.findIndex((option) => option.value === item.current_zone);
-    //       const newIndex = SKIP_UNIT_OPTION.findIndex((option) => option.value === value);
-    //       if (newIndex > currentIndex) {
-    //         return { ...item, skip_unit: value };
-    //       }
-    //     }
-    //     return item;
-    //   })
-    // );
   };
   const onOpenWeight = (val: string, record: DataType) => {
     setSelectedKey(record);
     setOpenWeight(true);
   };
 
-  const onSaveWeight = () => {
+  const onSaveWeight = async () => {
     const values = form.getFieldsValue();
-    console.log(values);
+    const body = { weight: Number(values.weight) };
+  
+    if (selectedKey?.key) {
+      const updateAPIs = await updateWeight(selectedKey?.key.toString(), body);
+
+      if (updateAPIs?.data.status === 'success') {
+        fetchDataFromAPI();
+      }
+    }
+
     setOpenWeight(false);
   };
 
@@ -206,10 +203,10 @@ const PartReport: React.FC = () => {
             style={{ width: 120 }}
             onChange={(value) => handleChange(value, record.id_production_data.toString())}
             options={SKIP_UNIT_OPTION.map((item) => {
-              return { label : item.label, value:item.value, disabled:Boolean(record.current_zone > item.value)}
+              return { label: item.label, value: item.value, disabled: Boolean(record.current_zone > item.value) };
             })}
           />
-           {/* <Option value="active">Active</Option> */}
+          {/* <Option value="active">Active</Option> */}
         </Space>
       ),
     },
@@ -305,20 +302,23 @@ const PartReport: React.FC = () => {
       key: 'weight',
       width: 150,
       render: (value, record) => (
-        <Space size='middle' split={<Divider type='vertical' />} align='baseline'>
-          <Typography>{record.weight}</Typography>
-          {record.weight && <Typography.Link>Link</Typography.Link>}
-          <Button
-            size='small'
-            type='default'
-            style={{ alignItems: 'center' }}
-            onClick={() => {
-              onOpenWeight(value, record);
-            }}
-          >
-            <EditOutlined style={{ fontSize: '1rem', verticalAlign: '0' }} />
-          </Button>
-        </Space>
+        // <Space size='middle' split={<Divider type='vertical' />} align='baseline'>
+        <div className='flex justify-between'>
+          <Typography>{record?.weight?.toLocaleString()}</Typography>
+          {record.weight && (
+            <Button
+              size='small'
+              type='default'
+              style={{ alignItems: 'center' }}
+              onClick={() => {
+                onOpenWeight(value, record);
+              }}
+            >
+              <EditOutlined  />
+            </Button>
+          )}
+        </div>
+        // </Space>
       ),
     },
     {
@@ -524,12 +524,12 @@ const PartReport: React.FC = () => {
         {/* </div> */}
         <Table className='global-table' columns={columns} dataSource={data} scroll={{ x: 1500, y: 400 }} />
       </div>
-      <ModalFormWeight 
-        isOpen={openWeight} 
-        dataEdit={selectedKey} 
-        onClose={() => setOpenWeight(false)} 
+      <ModalFormWeight
+        isOpen={openWeight}
+        dataEdit={selectedKey}
+        onClose={() => setOpenWeight(false)}
         formControl={formControl}
-        onSave={onSaveWeight} 
+        onSave={onSaveWeight}
       />
     </LayoutComp>
   );

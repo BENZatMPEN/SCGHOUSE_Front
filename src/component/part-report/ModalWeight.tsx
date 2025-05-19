@@ -19,7 +19,9 @@ export const ModalFormWeight = ({ isOpen, dataEdit, onClose, formControl, onSave
     setValueWeight(val);
   };
   useEffect(() => {
-    setValueWeight(dataEdit?.weight ?? '')
+    
+    setValueWeight(dataEdit?.weight.toString() || '')
+    formControl.form?.setFieldValue('weight',dataEdit?.weight)
   },[isOpen, dataEdit])
   return (
     <>
@@ -41,7 +43,7 @@ export const ModalFormWeight = ({ isOpen, dataEdit, onClose, formControl, onSave
             <Input
               type='text'
               placeholder='input weight'
-              value={valueWeight}
+              value={'123151'}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                 const { value: inputValue } = e.target;
                 if (ValidateNumberOnly(inputValue) || inputValue === '') {
