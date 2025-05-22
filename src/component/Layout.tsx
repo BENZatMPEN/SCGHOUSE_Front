@@ -28,9 +28,9 @@ const items = [
     icon: <HomeOutlined />,
   },
   {
-    key: 'part-report',
-    label: 'Part Report',
-    url: '/part-report',
+      key: "part-report",
+      label: "Unit report",
+      url: "/part-report",
     icon: <PeopleAltOutlined />,
   },
   {
