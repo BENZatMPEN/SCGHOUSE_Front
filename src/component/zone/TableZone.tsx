@@ -2,10 +2,12 @@ import { SearchOutlined } from '@mui/icons-material';
 import { Button, Input, InputRef, Select, Space, Table } from 'antd';
 import { ColumnsType, ColumnType } from 'antd/es/table';
 import { FilterConfirmProps } from 'antd/es/table/interface';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Highlighter from 'react-highlight-words';
 
-type Props = {};
+type Props = {
+  isData : any[]
+};
 export interface DataType {
   key: React.Key;
   record_date_time: string;
@@ -36,8 +38,8 @@ export interface DataType {
 
 type DataIndex = keyof DataType;
 
-const TableZone = (props: Props) => {
-  const [data, setData] = useState<DataType[]>([]);
+const TableZone = ({isData}: Props) => {
+  const [data, setData] = useState<DataType[]>(isData);
   const [searchText, setSearchText] = useState('');
   const [searchedColumn, setSearchedColumn] = useState('');
   const searchInput = useRef<InputRef>(null);
@@ -296,6 +298,10 @@ const TableZone = (props: Props) => {
     },
   ];
 
+  useEffect(() => {
+    setData(isData)
+  }, [isData])
+  
   return <Table className='global-table' dataSource={data} columns={columns} scroll={{ x: 1500, y: 400 }} />;
 };
 

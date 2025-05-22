@@ -3,7 +3,7 @@ import { Box, Typography } from '@mui/material';
 import { Button, Layout } from 'antd';
 import { FC, ReactNode, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-
+import { MenuUnfoldOutlined, MenuFoldOutlined } from '@ant-design/icons';
 const { Header, Sider, Content } = Layout;
 
 interface LayoutCompProps {
@@ -25,37 +25,37 @@ const items = [
     key: 'house-report',
     label: 'House Report',
     url: '/house-report',
-    icon : <HomeOutlined />
+    icon: <HomeOutlined />,
   },
   {
     key: 'part-report',
     label: 'Part Report',
     url: '/part-report',
-    icon : <PeopleAltOutlined />
+    icon: <PeopleAltOutlined />,
   },
   {
     key: 'work-schedule',
     label: 'Work Schedule',
     url: '/work-schedule',
-    icon : <ScheduleOutlined />
+    icon: <ScheduleOutlined />,
   },
   {
     key: 'log-update',
     label: 'Log Update',
     url: '/log-update',
-    icon : <ViewTimelineOutlined />
+    icon: <ViewTimelineOutlined />,
   },
   {
     key: 'log-cross-zone',
     label: 'Log Cross Zone',
     url: '/log-cross-zone',
-    icon : <ListAltOutlined />
+    icon: <ListAltOutlined />,
   },
   {
     key: 'zone',
     label: 'Zone',
     url: '/zone',
-    icon : <SwapVertOutlined />
+    icon: <SwapVertOutlined />,
   },
 ];
 
@@ -63,7 +63,7 @@ const LayoutComp: FC<LayoutCompProps> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeKey, setActiveKey] = useState('house-report');
-
+  const [collapsed, setCollapsed] = useState(false);
   const handleLogout = () => {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
@@ -90,10 +90,17 @@ const LayoutComp: FC<LayoutCompProps> = ({ children }) => {
 
   return (
     <Layout>
-      <Sider style={siderStyle} width={220}>
-        <Box className='py-5 px-10'>
-          <Typography className='text-white text-xl font-bold uppercase'>Dashboard</Typography>
-        </Box>
+      <Sider style={siderStyle} width={220} collapsed={collapsed}>
+        {collapsed ? (
+          <Box className='py-5 px-8'>
+            <Typography className='text-white text-xl font-bold uppercase'>D</Typography>
+          </Box>
+        ) : (
+          <Box className='py-5 px-10'>
+            <Typography className='text-white text-xl font-bold uppercase'>Dashboard</Typography>
+          </Box>
+        )}
+
         <Box component='ul' className='flex flex-col'>
           {items.map((item) => (
             <Box key={item.key} component='li' onClick={() => navigate(item.url)} className='py-3 px-3'>
@@ -102,20 +109,31 @@ const LayoutComp: FC<LayoutCompProps> = ({ children }) => {
                   item.key === activeKey && 'bg-white !text-dark-01'
                 }`}
               >
-                <div className='flex gap-2'>
+                {collapsed ? (
+                  <div className='flex gap-2'>{item.icon}</div>
+                ) : (
+                  <div className='flex gap-2'>
                     {item.icon} <span>{item.label}</span>
-                </div>
-                
+                  </div>
+                )}
               </div>
             </Box>
           ))}
         </Box>
       </Sider>
       <Layout>
-        <Header className='w-full h-[60px] !px-10 flex items-center justify-end bg-white shadow-2xl'>
-          <Box className='cursor-pointer'>
-            <Button onClick={handleLogout}>Logout</Button>
-          </Box>
+        <Header className='w-full h-[60px] !px-2 flex items-center justify-between bg-white shadow-2xl'>
+          <Button
+            type='text'
+            icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+            onClick={() => setCollapsed(!collapsed)}
+            style={{
+              fontSize: '16px',
+              width: 44,
+              height: 64,
+            }}
+          />
+          <Button onClick={handleLogout} >Logout</Button>
         </Header>
 
         <Content style={contentStyle}>{children}</Content>

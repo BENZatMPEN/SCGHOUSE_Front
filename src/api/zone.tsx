@@ -9,9 +9,9 @@ const config: ConfigHeader = {
   },
 };
 
-export const getZone = async () => {
+export const getZone = async (zone:string) => {
   try {
-    const call = await axios.get(`${appConfig.apiEndpoint}/api/report/part-zone/5`, config);
+    const call = await axios.get(`${appConfig.apiEndpoint}/api/report/part-zone/${zone}`, config);
     return call;
   } catch (error) {
     console.error('error APIs get part zone :', error);
