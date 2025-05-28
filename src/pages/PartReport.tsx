@@ -309,7 +309,7 @@ const PartReport: React.FC = () => {
                 // <Space size='middle' split={<Divider type='vertical' />} align='baseline'>
                 <div className='flex justify-between'>
                     <Typography>{record?.weight?.toLocaleString()}</Typography>
-                    {record.weight && (
+                    {record.weight !== null && record.weight !== undefined && (
                         <Button
                             size='small'
                             type='default'
