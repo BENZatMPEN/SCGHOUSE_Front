@@ -42,6 +42,7 @@ export interface DataType {
     ct_scaffold: string;
     ct_loading: string;
     ct_weight: string;
+    is_edit_weight: boolean;
 }
 
 type DataIndex = keyof DataType;
@@ -308,7 +309,10 @@ const PartReport: React.FC = () => {
             render: (value, record) => (
                 // <Space size='middle' split={<Divider type='vertical' />} align='baseline'>
                 <div className='flex justify-between'>
-                    <Typography>{record?.weight?.toLocaleString()}</Typography>
+                    <Typography>
+                        {record?.weight?.toLocaleString()}
+                        {record?.is_edit_weight && <span style={{ color: 'red' }}> *</span>}
+                    </Typography>
                     {record.weight !== null && record.weight !== undefined && (
                         <Button
                             size='small'
