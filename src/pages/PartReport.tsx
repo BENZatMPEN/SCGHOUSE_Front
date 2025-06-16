@@ -58,7 +58,7 @@ interface Config {
 }
 
 const PartReport: React.FC = () => {
-    const dateFormat = 'YYYY/MM/DD';
+    const dateFormat = 'YYYY/MM/DD HH:mm:ss';
     const navigate = useNavigate();
     const [data, setData] = useState<DataType[]>([]);
     const [searchText, setSearchText] = useState('');
@@ -432,7 +432,14 @@ const PartReport: React.FC = () => {
                 }
             })
             .catch((error) => {
-                console.error('Error fetching data:', error);
+                // Log error ที่เกิดขึ้น
+                if (error.response) {
+                    // ฝั่ง backend ตอบกลับ
+                    console.error('Fetch Report Error:', error.response.data);
+                } else {
+                    // ไม่มี response (network error หรือ error อื่นๆ)
+                    console.error('Fetch Report Error:', error.message);
+                }
                 navigate('/login');
             });
     }, [startDate, endDate]);
@@ -489,7 +496,6 @@ const PartReport: React.FC = () => {
         <LayoutComp>
             <div className='h-screen'>
                 <h2 className="text-2xl text-dark-01 font-bold">Unit report</h2>
-                {/* <div className="my-5"> */}
                 <div className='my-8 flex gap-2 items-end'>
                     <div>
                         <label htmlFor='startDate' className='block text-sm text-dark-01 mb-2'>
@@ -497,8 +503,8 @@ const PartReport: React.FC = () => {
                         </label>
                         <DatePicker
                             className='h-[45px]'
-                            showTime={{format: 'HH:mm'}}
-                            format='YYYY-MM-DD HH:mm'
+                            showTime={{ format: 'HH:mm:ss' }}
+                            format='YYYY/MM/DD HH:mm:ss'
                             onChange={handleStartDateChange}
                             onOk={handleStartDateChange}
                             value={startDate}
@@ -510,8 +516,8 @@ const PartReport: React.FC = () => {
                         </label>
                         <DatePicker
                             className='h-[45px]'
-                            showTime={{format: 'HH:mm'}}
-                            format='YYYY-MM-DD HH:mm'
+                            showTime={{ format: 'HH:mm:ss' }}
+                            format='YYYY/MM/DD HH:mm:ss'
                             onChange={handleEndDateChange}
                             onOk={handleEndDateChange}
                             disabledDate={disabledEndDate}
@@ -531,7 +537,6 @@ const PartReport: React.FC = () => {
                         </Button>
                     </div>
                 </div>
-                {/* </div> */}
                 <Table className='global-table' columns={columns} dataSource={data} scroll={{x: 1500, y: 400}}/>
             </div>
             <ModalFormWeight
