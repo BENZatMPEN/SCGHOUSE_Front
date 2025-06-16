@@ -2,14 +2,17 @@ import axios from 'axios';
 import { appConfig } from '../config/appConfig';
 import { ConfigHeader, ReqSkipZone } from './api.type';
 
-const token = localStorage.getItem('access_token');
+
 const config: ConfigHeader = {
   headers: {
-    Authorization: `Bearer ${token}`,
+    Authorization: ``,
   },
 };
 
 export const getZone = async (zone:string) => {
+  const token = localStorage.getItem('access_token');
+  config.headers.Authorization = `Bearer ${token}`;
+  if (!token) return
   try {
     const call = await axios.get(`${appConfig.apiEndpoint}/api/report/part-zone/${zone}`, config);
     return call;
