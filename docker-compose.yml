@@ -14,7 +14,7 @@ services:
     restart: always
 
   client:
-    image: production-anslysis-dashboard
+    image: production-anslysis-dashboard:v1.0.3
     ports:
       - "8000:8000"
     command: node server.js
